@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">SNAOreo</string>
+    <string name="snack_name">Oreo Sandwich Cookies</string>
+    <string name="btn_my_project">My Project</string>
+    <string name="desc_snack">Oreo adalah biskuit sandwich cokelat yang diapit dengan isian krim manis yang lezat di tengahnya.</string>
+    <string name="title_gizi">Informasi Nilai Gizi</string>
+    <string name="detail_gizi">• Energi Total: 140 kcal\n• Lemak Total: 6g\n• Karbohidrat Total: 21g\n• Gula: 12g\n• Garam (Natrium): 90mg</string>
+</resources>
