@@ -1,6 +1,5 @@
 package com.example.snaoreo
 
-import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -22,11 +21,6 @@ class MainActivity : AppCompatActivity() {
         window.statusBarColor = Color.WHITE
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-        }
-
-        binding.btnMyProject.setOnClickListener {
-            val intent = Intent(this, OreoDetailActivity::class.java)
-            startActivity(intent)
         }
     }
 }
