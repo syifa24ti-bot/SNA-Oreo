@@ -28,7 +28,9 @@ class GoLoginActivity : AppCompatActivity() {
         supportActionBar?.title = "Sign In"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        // MASUKKAN DI DALAM onCreate KESINIKAN:
+        // Inisialisasi SharedPreferences
+        val sharedPref = getSharedPreferences("laundry_pref", MODE_PRIVATE)
+
         binding.btnMasuk.setOnClickListener {
             val email = binding.etEmail.text.toString().trim()
             val password = binding.etPassword.text.toString()
@@ -49,10 +51,18 @@ class GoLoginActivity : AppCompatActivity() {
             }
 
             if (isEmailValid && isPasswordValid) {
+                // Simpan status session login ke SharedPreferences
+                val editor = sharedPref.edit()
+                editor.putBoolean("isLogin", true)
+                editor.putString("email", email)
+                editor.apply()
+
+                // Berpindah ke GoHomeActivity
                 startActivity(Intent(this, GoHomeActivity::class.java))
+                finish() // Tutup GoLoginActivity agar tidak bisa balik di-back
             }
         }
-    } // <-- Kurung tutup onCreate HARUS di sini!
+    }
 
     override fun onSupportNavigateUp(): Boolean {
         finish()

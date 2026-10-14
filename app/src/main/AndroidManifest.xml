@@ -16,22 +16,45 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
 
-        <!-- Halaman Go Laundry -->
+        <!-- SplashScreenActivity dijadikan LAUNCHER (pintu utama) -->
         <activity
-            android:name=".golaundry.GoMainActivity"
+            android:name=".golaundry.SplashScreenActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".golaundry.GoLoginActivity" android:exported="false" />
-        <activity android:name=".golaundry.GoHomeActivity" android:exported="false" />
-        <activity android:name=".golaundry.GoWebActivity" android:exported="false" />
+
+        <activity
+            android:name=".golaundry.GoMainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".golaundry.GoLoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".golaundry.GoHomeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".golaundry.GoWebActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".golaundry.ProfileActivity"
+            android:exported="false" />
 
         <!-- Halaman Oreo lama (dibiarkan) -->
-        <activity android:name=".MainActivity" android:exported="false" />
-        <activity android:name=".OreoDetailActivity" android:exported="false" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".OreoDetailActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

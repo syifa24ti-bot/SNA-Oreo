@@ -27,8 +27,15 @@ class GoHomeActivity : AppCompatActivity() {
         supportActionBar?.title = "Beranda"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
+        // Tombol menuju WebView Info Laundry
         binding.btnInfo.setOnClickListener {
             startActivity(Intent(this, GoWebActivity::class.java))
+        }
+
+        // Tombol menuju Halaman Profile Developer
+        binding.btnProfile.setOnClickListener {
+            val intent = Intent(this, ProfileActivity::class.java)
+            startActivity(intent)
         }
     }
 
