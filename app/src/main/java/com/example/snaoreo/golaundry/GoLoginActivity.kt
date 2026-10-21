@@ -57,8 +57,8 @@ class GoLoginActivity : AppCompatActivity() {
                 editor.putString("email", email)
                 editor.apply()
 
-                // Berpindah ke GoHomeActivity
-                startActivity(Intent(this, GoHomeActivity::class.java))
+                // UBAH DARI GoHomeActivity KE GoMainActivity
+                startActivity(Intent(this, GoMainActivity::class.java))
                 finish() // Tutup GoLoginActivity agar tidak bisa balik di-back
             }
         }

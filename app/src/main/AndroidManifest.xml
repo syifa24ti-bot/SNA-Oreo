@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Permission Internet (Harus di luar tag <application>) -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -46,7 +47,7 @@
             android:name=".golaundry.ProfileActivity"
             android:exported="false" />
 
-        <!-- Halaman Oreo lama (dibiarkan) -->
+        <!-- Halaman Oreo lama -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />

@@ -1,11 +1,9 @@
 package com.example.snaoreo.golaundry
 
-import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.fragment.app.Fragment
+import com.example.snaoreo.R
 import com.example.snaoreo.databinding.ActivityGoMainBinding
 
 class GoMainActivity : AppCompatActivity() {
@@ -14,21 +12,37 @@ class GoMainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         binding = ActivityGoMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        // Set Fragment default (Beranda) saat Activity dibuka
+        if (savedInstanceState == null) {
+            loadFragment(GoHomeFragment())
         }
 
-        binding.btnSignIn.setOnClickListener {
-            startActivity(Intent(this, GoLoginActivity::class.java))
+        // Listener perpindahan menu Bottom Navigation
+        binding.bottomNavView.setOnItemSelectedListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.nav_home -> {
+                    loadFragment(GoHomeFragment())
+                    true
+                }
+                R.id.nav_web -> {
+                    loadFragment(GoWebFragment())
+                    true
+                }
+                R.id.nav_profile -> {
+                    loadFragment(GoProfileFragment())
+                    true
+                }
+                else -> false
+            }
         }
-        binding.btnInfo.setOnClickListener {
-            startActivity(Intent(this, GoWebActivity::class.java))
-        }
+    }
+
+    private fun loadFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+            .commit()
     }
 }
