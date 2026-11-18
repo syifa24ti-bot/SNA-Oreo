@@ -12,11 +12,6 @@ class GoHomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityGoHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        // Setup Toolbar jika diperlukan
-        setSupportActionBar(binding.toolbar)
-        supportActionBar?.title = "Beranda"
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 
     override fun onSupportNavigateUp(): Boolean {

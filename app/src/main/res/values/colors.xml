@@ -19,4 +19,11 @@
     <color name="blue_light">#E8F4FF</color>
     <color name="border">#E2E8F0</color>
     <color name="surface">#EEF2F7</color>
+
+    <!-- Tambahan Warna Baru -->
+    <color name="laundry_primary">#1E88E5</color>
+    <color name="laundry_dark">#1565C0</color>
+    <color name="laundry_light">#E3F2FD</color>
+    <color name="laundry_accent">#00ACC1</color>
+    <color name="gray_text">#757575</color>
 </resources>

@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.snaoreo.R
+import com.example.snaoreo.golaundry.onboarding.OnboardingActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -24,7 +25,8 @@ class SplashScreenActivity : AppCompatActivity() {
             if (isLogin) {
                 startActivity(Intent(this@SplashScreenActivity, GoMainActivity::class.java))
             } else {
-                startActivity(Intent(this@SplashScreenActivity, GoLoginActivity::class.java))
+                // Jika belum login, arahkan ke On-Boarding Screen terlebih dahulu
+                startActivity(Intent(this@SplashScreenActivity, OnboardingActivity::class.java))
             }
 
             finish()
