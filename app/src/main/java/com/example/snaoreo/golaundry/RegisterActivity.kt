@@ -6,8 +6,13 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.RadioButton
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.example.snaoreo.R
+import com.example.snaoreo.golaundry.data.api.SupabaseApiClient
+import com.example.snaoreo.golaundry.data.model.UserModel
+import kotlinx.coroutines.launch
 import java.util.Calendar
 
 class RegisterActivity : AppCompatActivity() {
@@ -40,7 +45,7 @@ class RegisterActivity : AppCompatActivity() {
             datePickerDialog.show()
         }
 
-        // 2. Simpan ke SharedPreferences & Pindah ke VerificationActivity
+        // 2. Simpan ke SharedPreferences & Insert ke Supabase (POST /users)
         btnSelanjutnya.setOnClickListener {
             val nama = etNama.text.toString().trim()
             val email = etEmail.text.toString().trim()
@@ -50,18 +55,70 @@ class RegisterActivity : AppCompatActivity() {
             val password = etPassword.text.toString().trim()
             val confirmPassword = etConfirmPassword.text.toString().trim()
 
-            val pref = getSharedPreferences("laundry_pref", MODE_PRIVATE)
-            val editor = pref.edit()
-            editor.putString("REG_NAMA", nama)
-            editor.putString("REG_EMAIL", email)
-            editor.putString("REG_TGL_LAHIR", tglLahir)
-            editor.putString("REG_JK", jenisKelamin)
-            editor.putString("REG_USERNAME", username)
-            editor.putString("REG_PASSWORD", password)
-            editor.putString("REG_CONFIRM_PASS", confirmPassword)
-            editor.apply()
+            if (nama.isEmpty() || email.isEmpty() || username.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Lengkapi semua data terlebih dahulu!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-            startActivity(Intent(this, VerificationActivity::class.java))
+            if (password != confirmPassword) {
+                Toast.makeText(this, "Konfirmasi password tidak cocok!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            // Simpan lokal untuk kebutuhan VerificationActivity
+            val pref = getSharedPreferences("laundry_pref", MODE_PRIVATE)
+            pref.edit().apply {
+                putString("REG_NAMA", nama)
+                putString("REG_EMAIL", email)
+                putString("REG_TGL_LAHIR", tglLahir)
+                putString("REG_JK", jenisKelamin)
+                putString("REG_USERNAME", username)
+                putString("REG_PASSWORD", password)
+                putString("REG_CONFIRM_PASS", confirmPassword)
+                apply()
+            }
+
+            // Kirim data user baru ke Supabase
+            btnSelanjutnya.isEnabled = false
+            btnSelanjutnya.text = "Mendaftarkan..."
+
+            lifecycleScope.launch {
+                try {
+                    val newUser = UserModel(
+                        nama_lengkap = nama,
+                        email = email,
+                        username = username,
+                        password = password,
+                        tanggal_lahir = tglLahir,
+                        jenis_kelamin = jenisKelamin
+                    )
+                    val response = SupabaseApiClient.apiService.registerUser(newUser)
+
+                    if (response.isSuccessful) {
+                        Toast.makeText(
+                            this@RegisterActivity,
+                            "Registrasi berhasil tersimpan ke Supabase!",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        startActivity(Intent(this@RegisterActivity, VerificationActivity::class.java))
+                    } else {
+                        Toast.makeText(
+                            this@RegisterActivity,
+                            "Gagal simpan ke server (${response.code()}): ${response.message()}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                } catch (e: Exception) {
+                    Toast.makeText(
+                        this@RegisterActivity,
+                        "Koneksi error: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                } finally {
+                    btnSelanjutnya.isEnabled = true
+                    btnSelanjutnya.text = "Selanjutnya"
+                }
+            }
         }
     }
 }

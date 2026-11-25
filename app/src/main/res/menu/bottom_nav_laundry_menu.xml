@@ -13,12 +13,12 @@
         android:icon="@drawable/ic_tarif"
         android:title="Tarif" />
     <item
+        android:id="@+id/nav_info"
+        android:icon="@drawable/ic_info"
+        android:title="Info Laundry" />
+    <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_profile"
         android:title="Profil" />
-    <item
-        android:id="@+id/nav_info"
-        android:icon="@android:drawable/ic_dialog_info"
-        android:title="Info Laundry" />
 
 </menu>

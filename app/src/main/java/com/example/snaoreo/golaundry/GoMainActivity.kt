@@ -35,6 +35,10 @@ class GoMainActivity : AppCompatActivity() {
                     loadFragment(TarifFragment())
                     true
                 }
+                R.id.nav_info -> {
+                    loadFragment(GoWebFragment())
+                    true
+                }
                 R.id.nav_profile -> {
                     loadFragment(GoProfileFragment())
                     true
