@@ -20,7 +20,7 @@ class GoMainActivity : AppCompatActivity() {
             loadFragment(GoHomeFragment())
         }
 
-        // Listener perpindahan menu Bottom Navigation (4 Tab: Beranda, Pesanan, Tarif, Profil)
+        // Listener perpindahan menu Bottom Navigation (5 Tab: Beranda, Pesanan, Tarif, Info Laundry, Profil)
         binding.bottomNavView.setOnItemSelectedListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.nav_home -> {
@@ -35,7 +35,7 @@ class GoMainActivity : AppCompatActivity() {
                     loadFragment(TarifFragment())
                     true
                 }
-                R.id.nav_info -> {
+                R.id.nav_web -> {
                     loadFragment(GoWebFragment())
                     true
                 }

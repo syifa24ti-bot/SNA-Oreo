@@ -1,21 +1,20 @@
 package com.example.snaoreo.golaundry
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.snaoreo.databinding.DialogFormTarifBinding
 import com.example.snaoreo.databinding.FragmentTarifBinding
 import com.example.snaoreo.databinding.ItemCrudTarifBinding
 import com.example.snaoreo.golaundry.data.api.SupabaseApiClient
 import com.example.snaoreo.golaundry.data.model.TarifModel
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import kotlinx.coroutines.launch
 
 class TarifFragment : Fragment() {
@@ -54,96 +53,101 @@ class TarifFragment : Fragment() {
 
     // READ (GET)
     private fun loadTarif() {
+        binding.pbLoadingTarif.visibility = View.VISIBLE
+        binding.layoutEmptyStateTarif.visibility = View.GONE
+
         lifecycleScope.launch {
             try {
                 val res = SupabaseApiClient.apiService.getAllTarif()
+                binding.pbLoadingTarif.visibility = View.GONE
                 if (res.isSuccessful) {
                     listTarif.clear()
                     listTarif.addAll(res.body() ?: emptyList())
                     adapter.notifyDataSetChanged()
+
+                    if (listTarif.isEmpty()) {
+                        binding.layoutEmptyStateTarif.visibility = View.VISIBLE
+                    } else {
+                        binding.layoutEmptyStateTarif.visibility = View.GONE
+                    }
+                } else {
+                    binding.layoutEmptyStateTarif.visibility = View.VISIBLE
                 }
             } catch (e: Exception) {
+                binding.pbLoadingTarif.visibility = View.GONE
+                binding.layoutEmptyStateTarif.visibility = View.VISIBLE
                 Toast.makeText(requireContext(), "Gagal memuat tarif: ${e.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }
 
-    // CREATE (POST) & UPDATE (PATCH)
+    // CREATE (POST) & UPDATE (PATCH) dengan BottomSheetDialog
     private fun showFormDialog(existing: TarifModel?) {
         val isEdit = existing != null
-        val layout = LinearLayout(requireContext()).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(48, 24, 48, 12)
+        val dialog = BottomSheetDialog(requireContext())
+        val dialogBinding = DialogFormTarifBinding.inflate(layoutInflater)
+        dialog.setContentView(dialogBinding.root)
+
+        dialogBinding.tvTitleDialogTarif.text = if (isEdit) "Edit Tarif Layanan ✏️" else "Tambah Tarif Baru 🏷️"
+
+        dialogBinding.etNamaTarif.setText(existing?.nama_layanan ?: "")
+        dialogBinding.etDeskripsiTarif.setText(existing?.deskripsi ?: "")
+        dialogBinding.etHargaTarifInput.setText(existing?.harga ?: "")
+
+        dialogBinding.btnBatalTarif.setOnClickListener {
+            dialog.dismiss()
         }
 
-        val etNama = EditText(requireContext()).apply {
-            hint = "Nama Layanan (contoh: Cuci & Lipat)"
-            setText(existing?.nama_layanan ?: "")
-        }
-        val etDeskripsi = EditText(requireContext()).apply {
-            hint = "Deskripsi singkat layanan"
-            setText(existing?.deskripsi ?: "")
-        }
-        val etHarga = EditText(requireContext()).apply {
-            hint = "Harga (contoh: Rp 7.000 / kg)"
-            setText(existing?.harga ?: "")
-        }
+        dialogBinding.btnSimpanTarif.setOnClickListener {
+            val nama = dialogBinding.etNamaTarif.text.toString().trim()
+            val deskripsi = dialogBinding.etDeskripsiTarif.text.toString().trim()
+            val harga = dialogBinding.etHargaTarifInput.text.toString().trim()
 
-        layout.addView(etNama)
-        layout.addView(etDeskripsi)
-        layout.addView(etHarga)
+            if (nama.isEmpty() || harga.isEmpty()) {
+                Toast.makeText(requireContext(), "Nama layanan & harga wajib diisi!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-        AlertDialog.Builder(requireContext())
-            .setTitle(if (isEdit) "Edit Tarif Layanan" else "Tambah Tarif Baru")
-            .setView(layout)
-            .setPositiveButton("Simpan") { _, _ ->
-                val nama = etNama.text.toString().trim()
-                val deskripsi = etDeskripsi.text.toString().trim()
-                val harga = etHarga.text.toString().trim()
+            dialog.dismiss()
 
-                if (nama.isEmpty() || harga.isEmpty()) {
-                    Toast.makeText(requireContext(), "Nama layanan & harga wajib diisi!", Toast.LENGTH_SHORT).show()
-                    return@setPositiveButton
-                }
-
-                lifecycleScope.launch {
-                    try {
-                        if (isEdit && existing?.id != null) {
-                            val updates = mapOf(
-                                "nama_layanan" to nama,
-                                "deskripsi" to deskripsi,
-                                "harga" to harga
-                            )
-                            val res = SupabaseApiClient.apiService.updateTarif("eq.${existing.id}", updates)
-                            if (res.isSuccessful) {
-                                Toast.makeText(requireContext(), "Tarif diperbarui!", Toast.LENGTH_SHORT).show()
-                                loadTarif()
-                            }
-                        } else {
-                            val baru = TarifModel(
-                                nama_layanan = nama,
-                                deskripsi = deskripsi,
-                                harga = harga
-                            )
-                            val res = SupabaseApiClient.apiService.createTarif(baru)
-                            if (res.isSuccessful) {
-                                Toast.makeText(requireContext(), "Tarif ditambahkan!", Toast.LENGTH_SHORT).show()
-                                loadTarif()
-                            }
+            lifecycleScope.launch {
+                try {
+                    if (isEdit && existing?.id != null) {
+                        val updates = mapOf(
+                            "nama_layanan" to nama,
+                            "deskripsi" to deskripsi,
+                            "harga" to harga
+                        )
+                        val res = SupabaseApiClient.apiService.updateTarif("eq.${existing.id}", updates)
+                        if (res.isSuccessful) {
+                            Toast.makeText(requireContext(), "Tarif berhasil diperbarui!", Toast.LENGTH_SHORT).show()
+                            loadTarif()
                         }
-                    } catch (e: Exception) {
-                        Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                    } else {
+                        val baru = TarifModel(
+                            nama_layanan = nama,
+                            deskripsi = deskripsi,
+                            harga = harga
+                        )
+                        val res = SupabaseApiClient.apiService.createTarif(baru)
+                        if (res.isSuccessful) {
+                            Toast.makeText(requireContext(), "Tarif berhasil ditambahkan!", Toast.LENGTH_SHORT).show()
+                            loadTarif()
+                        }
                     }
+                } catch (e: Exception) {
+                    Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
                 }
             }
-            .setNegativeButton("Batal", null)
-            .show()
+        }
+
+        dialog.show()
     }
 
     // DELETE
     private fun confirmDelete(item: TarifModel) {
         val id = item.id ?: return
-        AlertDialog.Builder(requireContext())
+        android.app.AlertDialog.Builder(requireContext())
             .setTitle("Hapus Tarif")
             .setMessage("Yakin ingin menghapus layanan ${item.nama_layanan}?")
             .setPositiveButton("Hapus") { _, _ ->
@@ -151,7 +155,7 @@ class TarifFragment : Fragment() {
                     try {
                         val res = SupabaseApiClient.apiService.deleteTarif("eq.$id")
                         if (res.isSuccessful) {
-                            Toast.makeText(requireContext(), "Tarif dihapus!", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(requireContext(), "Tarif berhasil dihapus!", Toast.LENGTH_SHORT).show()
                             loadTarif()
                         }
                     } catch (e: Exception) {
