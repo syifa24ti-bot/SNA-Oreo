@@ -5,11 +5,20 @@
         android:icon="@drawable/ic_home"
         android:title="Beranda" />
     <item
-        android:id="@+id/nav_web"
-        android:icon="@drawable/ic_info"
-        android:title="Info Laundry" />
+        android:id="@+id/nav_pesanan"
+        android:icon="@drawable/ic_pesanan"
+        android:title="Pesanan" />
+    <item
+        android:id="@+id/nav_tarif"
+        android:icon="@drawable/ic_tarif"
+        android:title="Tarif" />
     <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_profile"
         android:title="Profil" />
+    <item
+        android:id="@+id/nav_info"
+        android:icon="@android:drawable/ic_dialog_info"
+        android:title="Info Laundry" />
+
 </menu>

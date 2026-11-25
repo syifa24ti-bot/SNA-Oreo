@@ -6,20 +6,20 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FA"
+    android:background="#F8FAFC"
     android:fillViewport="true"
     tools:context=".golaundry.GoHomeFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="24dp">
+        android:paddingBottom="28dp">
 
-        <!-- 1. Background Drawable Header -->
+        <!-- 1. Background Header Royal Blue Gradient -->
         <View
             android:id="@+id/viewHeaderBg"
             android:layout_width="0dp"
-            android:layout_height="190dp"
+            android:layout_height="185dp"
             android:background="@drawable/bg_header_laundry"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -30,7 +30,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="20dp"
             android:text="Halo, Syifa! 👋"
             android:textColor="@color/white"
             android:textSize="22sp"
@@ -43,59 +43,118 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
             android:text="Pakaian bersih, wangi, dan rapi siap diantar"
-            android:textColor="#E3F2FD"
-            android:textSize="13sp"
+            android:textColor="#E0F2FE"
+            android:textSize="12sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvWelcomeTitle" />
 
-        <!-- 2. Menu Layanan Utama dengan GridLayout (2x2) -->
-        <androidx.gridlayout.widget.GridLayout
-            android:id="@+id/gridMenuLaundry"
+        <!-- Glassmorphism Active Order Hero Card -->
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="24dp"
-            app:columnCount="2"
-            app:rowCount="2"
-            app:useDefaultMargins="true"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_header_status_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvWelcomeSub">
 
-            <!-- Item Grid 1: Cuci Komplit -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/bg_dot_green" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="PESANAN AKTIF • Status: Sedang Mencuci 75%"
+                    android:textColor="@color/white"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ProgressBar
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="8dp"
+                android:max="100"
+                android:progress="75"
+                android:progressDrawable="@drawable/bg_progress_gradient" />
+        </LinearLayout>
+
+        <!-- 2. Menu Layanan Utama dengan GridLayout (2x2) Modern Card -->
+        <androidx.gridlayout.widget.GridLayout
+            android:id="@+id/gridMenuLaundry"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="16dp"
+            app:columnCount="2"
+            app:rowCount="2"
+            app:useDefaultMargins="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/viewHeaderBg">
+
+            <!-- Item Grid 1: Cuci & Lipat -->
             <LinearLayout
                 android:id="@+id/menuCuciKomplit"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_margin="6dp"
                 android:background="@drawable/bg_card_grid"
-                android:gravity="center"
+                android:elevation="3dp"
+                android:gravity="start|center_vertical"
                 android:orientation="vertical"
                 android:padding="16dp"
                 app:layout_columnWeight="1"
                 app:layout_gravity="fill_horizontal">
 
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_cuci_lipat" />
+                <FrameLayout
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_icon_blue">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_cuci_lipat"
+                        app:tint="#0284C7" />
+                </FrameLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
                     android:text="Cuci &amp; Lipat"
-                    android:textColor="#212121"
+                    android:textColor="#0F172A"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
                     android:text="Rp 7.000 / kg"
-                    android:textColor="#1E88E5"
-                    android:textSize="12sp" />
+                    android:textColor="#0284C7"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Item Grid 2: Dry Cleaning -->
@@ -103,33 +162,46 @@
                 android:id="@+id/menuCuciExpress"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_margin="6dp"
                 android:background="@drawable/bg_card_grid"
-                android:gravity="center"
+                android:elevation="3dp"
+                android:gravity="start|center_vertical"
                 android:orientation="vertical"
                 android:padding="16dp"
                 app:layout_columnWeight="1"
                 app:layout_gravity="fill_horizontal">
 
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_dry_cleaning" />
+                <FrameLayout
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_icon_purple">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_dry_cleaning"
+                        app:tint="#7C3AED" />
+                </FrameLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
                     android:text="Dry Cleaning"
-                    android:textColor="#212121"
+                    android:textColor="#0F172A"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
                     android:text="Rp 15.000 / pcs"
-                    android:textColor="#1E88E5"
-                    android:textSize="12sp" />
+                    android:textColor="#7C3AED"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Item Grid 3: Cuci Sepatu -->
@@ -137,33 +209,46 @@
                 android:id="@+id/menuSetrika"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_margin="6dp"
                 android:background="@drawable/bg_card_grid"
-                android:gravity="center"
+                android:elevation="3dp"
+                android:gravity="start|center_vertical"
                 android:orientation="vertical"
                 android:padding="16dp"
                 app:layout_columnWeight="1"
                 app:layout_gravity="fill_horizontal">
 
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_cuci_sepatu" />
+                <FrameLayout
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_icon_green">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_cuci_sepatu"
+                        app:tint="#059669" />
+                </FrameLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
                     android:text="Cuci Sepatu"
-                    android:textColor="#212121"
+                    android:textColor="#0F172A"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
                     android:text="Rp 25.000 / pasang"
-                    android:textColor="#1E88E5"
-                    android:textSize="12sp" />
+                    android:textColor="#059669"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Item Grid 4: Bedcover -->
@@ -171,47 +256,60 @@
                 android:id="@+id/menuDryClean"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_margin="6dp"
                 android:background="@drawable/bg_card_grid"
-                android:gravity="center"
+                android:elevation="3dp"
+                android:gravity="start|center_vertical"
                 android:orientation="vertical"
                 android:padding="16dp"
                 app:layout_columnWeight="1"
                 app:layout_gravity="fill_horizontal">
 
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_bedcover" />
+                <FrameLayout
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_icon_pink">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_bedcover"
+                        app:tint="#E11D48" />
+                </FrameLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
                     android:text="Bedcover"
-                    android:textColor="#212121"
+                    android:textColor="#0F172A"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
                     android:text="Rp 30.000 / pcs"
-                    android:textColor="#1E88E5"
-                    android:textSize="12sp" />
+                    android:textColor="#E11D48"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
         </androidx.gridlayout.widget.GridLayout>
 
-        <!-- 3. Bagian RecyclerView: Paket & Promo Spesial -->
+        <!-- 3. RecyclerView: Paket Hemat & Promo -->
         <TextView
             android:id="@+id/tvTitlePromo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
-            android:text="Paket Hemat &amp; Promo (RecyclerView)"
-            android:textColor="#212121"
-            android:textSize="16sp"
+            android:layout_marginTop="24dp"
+            android:text="🔥 Paket Hemat &amp; Promo"
+            android:textColor="#0F172A"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/gridMenuLaundry" />
@@ -221,22 +319,22 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="12dp"
             android:nestedScrollingEnabled="false"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvTitlePromo" />
 
-        <!-- 4. Bagian ListView dengan CustomAdapter: Status Pesanan Aktif -->
+        <!-- 4. ListView CustomAdapter: Status Cucian Terbaru -->
         <TextView
             android:id="@+id/tvTitleOrder"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
-            android:text="Status Cucian Terbaru (CustomAdapter)"
-            android:textColor="#212121"
-            android:textSize="16sp"
+            android:layout_marginTop="24dp"
+            android:text="📦 Status Cucian Terbaru"
+            android:textColor="#0F172A"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/rvPromoLaundry" />
@@ -244,28 +342,28 @@
         <ListView
             android:id="@+id/lvOrderLaundry"
             android:layout_width="0dp"
-            android:layout_height="240dp"
+            android:layout_height="260dp"
             android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="12dp"
             android:divider="@android:color/transparent"
-            android:dividerHeight="8dp"
+            android:dividerHeight="10dp"
             android:nestedScrollingEnabled="true"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvTitleOrder" />
 
-        <!-- 5. Card Banner WhatsApp Modern (Fitur Lama Dipertahankan) -->
+        <!-- 5. Card Banner WhatsApp Admin -->
         <androidx.cardview.widget.CardView
             android:id="@+id/btnWhatsappAdmin"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="24dp"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
             app:cardBackgroundColor="#25D366"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="20dp"
             app:cardElevation="4dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -304,30 +402,32 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_circle_logo"
-                    android:backgroundTint="#128C7E"
-                    android:paddingHorizontal="12dp"
+                    android:background="@drawable/bg_badge_white"
+                    android:paddingHorizontal="14dp"
                     android:paddingVertical="8dp"
-                    android:text="Chat"
-                    android:textColor="@color/white"
+                    android:text="Chat WA"
+                    android:textColor="#075E54"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- 6. Tombol Lokasi Outlet Google Maps (Fitur Lama Dipertahankan) -->
+        <!-- 6. Tombol Lokasi Outlet Google Maps -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOpenMaps"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="54dp"
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="12dp"
             android:text="Lokasi Outlet Go Laundry 📍"
             android:textAllCaps="false"
             android:textColor="@color/white"
-            app:backgroundTint="#4285F4"
-            app:cornerRadius="12dp"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:backgroundTint="#2563EB"
+            app:cornerRadius="16dp"
+            app:elevation="3dp"
             app:icon="@android:drawable/ic_dialog_map"
             app:iconTint="@color/white"
             app:layout_constraintEnd_toEndOf="parent"
