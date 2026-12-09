@@ -76,6 +76,10 @@ class GoHomeFragment : Fragment() {
         binding.btnOpenMaps.setOnClickListener {
             openOutletLocation()
         }
+        binding.btnLaundryScanner.setOnClickListener {
+            val intent = Intent(requireContext(), com.example.snaoreo.golaundry.scanner.LaundryScannerActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun openWhatsAppIntent(phoneNumber: String, message: String) {

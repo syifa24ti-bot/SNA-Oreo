@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- Permission Internet (Harus di luar tag <application>) -->
-    <uses-permission android:name="android.permission.INTERNET" /> <!-- Permission Notifikasi untuk Android 13+ (API 33) -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Permission Internet & Notifikasi -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Permission Kamera untuk Pertemuan 14 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -16,19 +21,21 @@
         android:theme="@style/Theme.SNAOreo"
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
+
         <activity
             android:name=".golaundry.onboarding.OnboardingActivity"
             android:exported="false" />
+
         <!-- SplashScreenActivity dijadikan LAUNCHER (pintu utama) -->
         <activity
             android:name=".golaundry.SplashScreenActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
         <activity
             android:name=".golaundry.GoMainActivity"
             android:exported="false" />
@@ -43,13 +50,16 @@
             android:exported="false" />
         <activity
             android:name=".golaundry.ProfileActivity"
-            android:exported="false" /> <!-- Halaman Oreo lama -->
+            android:exported="false" />
+
+        <!-- Halaman Oreo lama -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />
         <activity
             android:name=".OreoDetailActivity"
             android:exported="false" />
+
         <activity
             android:name=".golaundry.RegisterActivity"
             android:exported="false"
@@ -58,6 +68,12 @@
             android:name=".golaundry.VerificationActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Halaman Foto Cucian & QR Nota (Pertemuan 14) -->
+        <activity
+            android:name=".golaundry.scanner.LaundryScannerActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
