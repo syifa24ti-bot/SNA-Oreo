@@ -74,6 +74,16 @@
             android:name=".golaundry.scanner.LaundryScannerActivity"
             android:exported="false" />
 
+        <!-- Halaman Katalog Layanan (Komponen GridView) -->
+        <activity
+            android:name=".golaundry.KatalogGridActivity"
+            android:exported="false" />
+
+        <!-- Halaman Detail Layanan -->
+        <activity
+            android:name=".golaundry.DetailLayananActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

@@ -6,8 +6,8 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
     app:cardBackgroundColor="@android:color/white"
-    app:cardCornerRadius="18dp"
-    app:cardElevation="3dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
     app:strokeColor="#E2E8F0"
     app:strokeWidth="1dp">
 
@@ -17,6 +17,7 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <!-- Baris 1: Ikon + Nama Layanan + Badge Status -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -24,8 +25,8 @@
             android:orientation="horizontal">
 
             <FrameLayout
-                android:layout_width="38dp"
-                android:layout_height="38dp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
                 android:background="@drawable/bg_icon_blue">
 
                 <ImageView
@@ -37,93 +38,101 @@
                     app:tint="#0284C7" />
             </FrameLayout>
 
-            <TextView
-                android:id="@+id/tvKodePesanan"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
+                android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:text="#GL-001"
-                android:textColor="#0F172A"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvLayananPesanan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cuci &amp; Lipat (3 kg)"
+                    android:textColor="#0F172A"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvKodePesanan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="#GL-001"
+                    android:textColor="#64748B"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvStatusPesanan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_badge_amber"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="5dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
                 android:text="Sedang Dicuci"
                 android:textColor="#B45309"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvLayananPesanan"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="Cuci &amp; Lipat (3 kg)"
-            android:textColor="#0F172A"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvHargaEstimasi"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:text="Total: Rp 21.000 • Estimasi: 2 Hari"
-            android:textColor="#64748B"
-            android:textSize="12sp" />
-
-        <!-- Divider Line -->
+        <!-- Garis Pemisah Tipis -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginVertical="12dp"
             android:background="#F1F5F9" />
 
+        <!-- Baris 2: Harga & Estimasi di Kiri + Tombol Aksi Ringkas di Kanan -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="end"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvHargaEstimasi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Total: Rp 21.000 • 2 Hari"
+                android:textColor="#334155"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEditPesanan"
                 android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:layout_marginEnd="8dp"
-                android:text="✏️ Edit / Status"
+                android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="12dp"
+                android:text="Edit"
                 android:textAllCaps="false"
                 android:textColor="#0284C7"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                app:backgroundTint="#EFF6FF"
-                app:cornerRadius="12dp"
-                app:elevation="0dp"
-                app:strokeColor="#DBEAFE"
-                app:strokeWidth="1dp" />
+                app:backgroundTint="#F0F9FF"
+                app:cornerRadius="8dp"
+                app:elevation="0dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnHapusPesanan"
                 android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:text="🗑️ Hapus"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="12dp"
+                android:text="Hapus"
                 android:textAllCaps="false"
                 android:textColor="#DC2626"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 app:backgroundTint="#FEF2F2"
-                app:cornerRadius="12dp"
-                app:elevation="0dp"
-                app:strokeColor="#FECACA"
-                app:strokeWidth="1dp" />
+                app:cornerRadius="8dp"
+                app:elevation="0dp" />
         </LinearLayout>
+
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

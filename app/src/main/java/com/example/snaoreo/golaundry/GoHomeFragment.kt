@@ -33,27 +33,18 @@ class GoHomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 1. Setup GridLayout Menu Click
-        binding.menuCuciKomplit.setOnClickListener {
-            Toast.makeText(requireContext(), "Layanan Cuci & Lipat dipilih", Toast.LENGTH_SHORT).show()
-        }
-        binding.menuCuciExpress.setOnClickListener {
-            Toast.makeText(requireContext(), "Layanan Dry Cleaning dipilih", Toast.LENGTH_SHORT).show()
-        }
-        binding.menuSetrika.setOnClickListener {
-            Toast.makeText(requireContext(), "Layanan Cuci Sepatu dipilih", Toast.LENGTH_SHORT).show()
-        }
-        binding.menuDryClean.setOnClickListener {
-            Toast.makeText(requireContext(), "Layanan Bedcover dipilih", Toast.LENGTH_SHORT).show()
+        // 1. Klik Kartu "Pilih Layanan Laundry" -> Buka Halaman KatalogGridActivity (GridView)
+        binding.cardServicesContainer.setOnClickListener {
+            startActivity(Intent(requireContext(), KatalogGridActivity::class.java))
         }
 
-        // 2. Setup RecyclerView (Paket Hemat & Promo)
+        // 2. Setup RecyclerView (Paket Hemat & Promo - Geser ke Samping)
         val dataPromo = listOf(
             PromoLaundryModel("Paket Anak Kos 15 Kg", "Cuci lipat wangi tahan lama", "Rp 85.000", "HEMAT", R.drawable.ic_promo_kos),
             PromoLaundryModel("Paket Keluarga 30 Kg", "Cuci komplit + setrika uap", "Rp 165.000", "POPULER", R.drawable.ic_promo_keluarga),
             PromoLaundryModel("Promo Bedcover Duo", "Cuci 2 bedcover gratis 1 selimut", "Rp 45.000", "PROMO", R.drawable.ic_promo_bedcover)
         )
-        binding.rvPromoLaundry.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvPromoLaundry.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.rvPromoLaundry.adapter = PromoRecyclerAdapter(dataPromo)
 
         // 3. Setup ListView dengan CustomAdapter (Status Cucian)
@@ -64,15 +55,14 @@ class GoHomeFragment : Fragment() {
         )
         binding.lvOrderLaundry.adapter = OrderCustomAdapter(requireContext(), dataOrder)
 
-        // 4. Event Listener WhatsApp Admin (Fungsi Lama Tetap Jalan)
+        // 4. Event Listener WhatsApp Admin
         binding.btnWhatsappAdmin.setOnClickListener {
-            val adminPhoneNumber = "628123456789" // GANTI DENGAN NOMOR WA KAMU
+            val adminPhoneNumber = "6283167341782"
             val defaultMessage = "Halo Admin Go Laundry! 🧺 Saya ingin menanyakan informasi layanan laundry."
-
             openWhatsAppIntent(adminPhoneNumber, defaultMessage)
         }
 
-        // 5. Event Listener Google Maps Outlet (Fungsi Lama Tetap Jalan)
+        // 5. Event Listener Google Maps Outlet & Scanner QR
         binding.btnOpenMaps.setOnClickListener {
             openOutletLocation()
         }
@@ -83,28 +73,30 @@ class GoHomeFragment : Fragment() {
     }
 
     private fun openWhatsAppIntent(phoneNumber: String, message: String) {
+        val encodedMessage = URLEncoder.encode(message, "UTF-8")
         try {
-            val url = "https://api.whatsapp.com/send?phone=$phoneNumber&text=${URLEncoder.encode(message, "UTF-8")}"
-            val intent = Intent(Intent.ACTION_VIEW).apply {
-                data = Uri.parse(url)
+            val waIntent = Intent(Intent.ACTION_VIEW).apply {
+                data = Uri.parse("whatsapp://send?phone=$phoneNumber&text=$encodedMessage")
+                setPackage("com.whatsapp")
             }
-            startActivity(intent)
+            startActivity(waIntent)
         } catch (e: Exception) {
-            Toast.makeText(requireContext(), "Aplikasi WhatsApp tidak terinstall di HP ini", Toast.LENGTH_SHORT).show()
+            try {
+                val webIntent = Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("https://wa.me/$phoneNumber?text=$encodedMessage")
+                )
+                startActivity(webIntent)
+            } catch (ex: Exception) {
+                Toast.makeText(requireContext(), "Tidak dapat membuka WhatsApp", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
     private fun openOutletLocation() {
-        // Koordinat area Jl. Rowosari, Rumbai, Pekanbaru
-        val latitude = "0.5843"
-        val longitude = "101.4367"
-
-        // URL Google Maps Web
-        val webMapsIntent = Intent(
-            Intent.ACTION_VIEW,
-            Uri.parse("https://www.google.com/maps/search/?api=1&query=$latitude,$longitude")
-        )
-        startActivity(webMapsIntent)
+        val mapsUrl = "https://maps.app.goo.gl/QZvzz8eYDzPbvUGW9?g_st=ac"
+        val mapsIntent = Intent(Intent.ACTION_VIEW, Uri.parse(mapsUrl))
+        startActivity(mapsIntent)
     }
 
     override fun onDestroyView() {
